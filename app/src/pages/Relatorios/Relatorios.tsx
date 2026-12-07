@@ -246,8 +246,8 @@ export default function Relatorios() {
               <ResponsiveContainer width="100%" height={280}>
                 <BarChart data={porMes}>
                   <CartesianGrid strokeDasharray="3 3" stroke="#DAE0F2" />
-                  <XAxis dataKey="mes" tick={{ fontSize: 12 }} />
-                  <YAxis allowDecimals={false} tick={{ fontSize: 12 }} />
+                  <XAxis dataKey="mes" tick={{ fontSize: 14 }} />
+                  <YAxis allowDecimals={false} tick={{ fontSize: 14 }} />
                   <Tooltip />
                   <Legend />
                   <Bar dataKey="total" fill="#1E40AF" name="Denúncias" radius={[4, 4, 0, 0]} />
@@ -287,8 +287,8 @@ export default function Relatorios() {
               <ResponsiveContainer width="100%" height={220}>
                 <BarChart data={porTipo} layout="vertical">
                   <CartesianGrid strokeDasharray="3 3" stroke="#DAE0F2" />
-                  <XAxis type="number" allowDecimals={false} tick={{ fontSize: 12 }} />
-                  <YAxis dataKey="tipo" type="category" width={150} tick={{ fontSize: 12 }} />
+                  <XAxis type="number" allowDecimals={false} tick={{ fontSize: 14 }} />
+                  <YAxis dataKey="tipo" type="category" width={175} tick={{ fontSize: 14 }} />
                   <Tooltip />
                   <Bar dataKey="total" fill="#1E40AF" name="Denúncias" radius={[0, 4, 4, 0]} />
                 </BarChart>

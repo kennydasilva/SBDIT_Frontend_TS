@@ -74,7 +74,7 @@ export default function LoginPage() {
       
         <div className="text-center">
           <div className="mx-auto mb-6 flex h-24 w-24 items-center justify-center rounded-full bg-[#1E40AF] shadow-lg">
-            <span className="text-3xl font-bold text-white">SGDIT</span>
+            <span className="text-2xl font-bold text-white">SGDIT</span>
           </div>
           <h2 className="text-3xl font-bold text-[#1E40AF]">
             Sistema de Gestão de Denúncias

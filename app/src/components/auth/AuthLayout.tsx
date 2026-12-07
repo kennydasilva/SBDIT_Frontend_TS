@@ -21,7 +21,7 @@ export default function AuthLayout({ titulo, subtitulo, children, rodape }: Auth
       <div className="w-full max-w-md space-y-8 rounded-lg bg-white p-8 shadow-xl">
         <div className="text-center">
           <div className="mx-auto mb-6 flex h-24 w-24 items-center justify-center rounded-full bg-[#1E40AF] shadow-lg">
-            <span className="text-3xl font-bold text-white">SGDIT</span>
+            <span className="text-2xl font-bold text-white">SGDIT</span>
           </div>
           <h1 className="text-3xl font-bold text-[#1E40AF]">{titulo}</h1>
           <p className="mt-3 text-base text-gray-600">{subtitulo}</p>

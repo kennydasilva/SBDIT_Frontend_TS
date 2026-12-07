@@ -34,7 +34,7 @@ import { ErroPagina } from "../../components/app/Lista";
 
 
 const containerStyle = { width: "100%", height: "280px", borderRadius: "0.5rem" };
-const BADGE_TAG = "inline-flex items-center gap-1 px-2 py-0.5 rounded-md text-[11px] font-medium shrink-0";
+const BADGE_TAG = "inline-flex items-center gap-1 px-2 py-0.5 rounded-md text-xs font-medium shrink-0";
 
 /** Espera o utilizador parar de escrever antes de disparar a pesquisa. */
 function useDebounced<T>(valor: T, atrasoMs = 400): T {

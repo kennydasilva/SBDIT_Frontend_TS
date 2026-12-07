@@ -199,9 +199,9 @@ export default function DashboardPt() {
             <ResponsiveContainer width="100%" height={240}>
               <BarChart data={porTipo}>
                 <CartesianGrid strokeDasharray="3 3" stroke="#DAE0F2" vertical={false} />
-                <XAxis dataKey="tipo" tick={{ fontSize: 12, fill: "#405DBB" }} axisLine={{ stroke: "#DAE0F2" }} tickLine={false} />
-                <YAxis tick={{ fontSize: 12, fill: "#405DBB" }} axisLine={false} tickLine={false} allowDecimals={false} width={28} />
-                <Tooltip cursor={{ fill: "#F6F7FC" }} contentStyle={{ borderRadius: 6, border: "1px solid #DAE0F2", fontSize: 13 }} />
+                <XAxis dataKey="tipo" tick={{ fontSize: 14, fill: "#405DBB" }} axisLine={{ stroke: "#DAE0F2" }} tickLine={false} />
+                <YAxis tick={{ fontSize: 14, fill: "#405DBB" }} axisLine={false} tickLine={false} allowDecimals={false} width={28} />
+                <Tooltip cursor={{ fill: "#F6F7FC" }} contentStyle={{ borderRadius: 6, border: "1px solid #DAE0F2", fontSize: 14 }} />
                 <Bar dataKey="quantidade" name="Decisões" fill="#1E40AF" radius={[3, 3, 0, 0]} maxBarSize={72} />
               </BarChart>
             </ResponsiveContainer>
