@@ -6,8 +6,8 @@ export const REGEX = {
   email: /^[^\s@]+@[^\s@]+\.[^\s@]+$/,
   // mínimo 8 caracteres, pelo menos 1 minúscula, 1 maiúscula e 1 dígito
   password: /^(?=.*[a-z])(?=.*[A-Z])(?=.*\d)[A-Za-z\d@$!%*?&#.,_-]{8,}$/,
-  // formato Moçambique: +258 8XX XXX XXX
-  telefone: /^\+258\s?[89]\d{2}\s?\d{3}\s?\d{3}$/,
+  // Telemóvel de Moçambique: +258 e prefixo de operadora 82 a 87
+  telefone: /^\+258\s?8[2-7]\d\s?\d{3}\s?\d{3}$/,
   // Matrícula de Moçambique, formato actual: "ABC 123 MC" (três letras,
   // três algarismos, duas letras da província). Espaços e hífenes são
   // opcionais; o backend grava na forma única.
@@ -20,6 +20,8 @@ export const REGEX = {
   localizacao: /^.{3,200}$/,
   descricao: /^.{5,1000}$/,
 };
+
+export const TELEFONE_INVALIDO = "Indique um número válido (9 dígitos, começado por 82 a 87)";
 
 export const nomeSchema = z
   .string()
@@ -42,7 +44,7 @@ export const passwordSchema = z
 export const telefoneSchema = z
   .string()
   .min(1, "O número é obrigatório")
-  .regex(REGEX.telefone, "Indique um número válido (9 dígitos, começado por 8)");
+  .regex(REGEX.telefone, TELEFONE_INVALIDO);
 
 // Siglas das províncias nas matrículas (província do primeiro registo).
 export const PROVINCIAS_MATRICULA: Record<string, string> = {

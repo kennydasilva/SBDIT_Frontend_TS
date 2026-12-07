@@ -1,13 +1,5 @@
 import { INPUT } from "../utils/uiClasses";
-
-const INDICATIVO = "+258";
-
-// Só os 9 dígitos nacionais, a partir de um número guardado com ou sem
-// indicativo ("+258 84 123 4567", "258841234567", "841234567").
-const digitosNacionais = (valor?: string | null) => {
-  const digitos = (valor ?? "").replace(/\D/g, "");
-  return (digitos.startsWith("258") && digitos.length > 9 ? digitos.slice(3) : digitos).slice(0, 9);
-};
+import { INDICATIVO, digitosNacionais, numeroCompleto } from "../utils/telefone";
 
 interface Props {
   value?: string | null;
@@ -37,12 +29,8 @@ export default function TelefoneInput({ value, onChange, disabled, name, autoCom
         name={name}
         autoComplete={autoComplete}
         value={digitosNacionais(value)}
-        onChange={(e) => {
-          const digitos = digitosNacionais(e.target.value);
-          onChange(digitos ? `${INDICATIVO}${digitos}` : "");
-        }}
+        onChange={(e) => onChange(numeroCompleto(e.target.value))}
         placeholder="84 123 4567"
-        maxLength={9}
         disabled={disabled}
         className={`${INPUT} rounded-l-none disabled:bg-gray-50 disabled:text-gray-500`}
       />

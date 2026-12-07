@@ -14,7 +14,8 @@ import type {
   UpdateAdminData,
   Admin
 } from "../../api/superAdminService";
-import { REGEX } from "../../utils/validationSchemas";
+import { REGEX, TELEFONE_INVALIDO } from "../../utils/validationSchemas";
+import { numeroCompleto } from "../../utils/telefone";
 
 
 
@@ -99,7 +100,7 @@ export default function Admins() {
     // Obrigatório: é para este número que vai o SMS de acidente na
     // jurisdição do posto - sem ele o Admin nunca é avisado.
     if (!REGEX.telefone.test(formData.numero)) {
-      errors.numero = "Indique um número válido (9 dígitos, começado por 8)";
+      errors.numero = TELEFONE_INVALIDO;
     }
 
     setFieldErrors(errors);
@@ -178,7 +179,7 @@ export default function Admins() {
       email: admin.email,
       senha: "",
       posto: admin.posto,
-      numero: admin.numero || "",
+      numero: numeroCompleto(admin.numero),
       status: (admin.status ==="Inativo" ? "Inativo" : "Ativo") as "Ativo" | "Inativo"
     });
     setShowCreateModal(true);

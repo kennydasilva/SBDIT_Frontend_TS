@@ -4,7 +4,8 @@ import TelefoneInput from "../../components/TelefoneInput";
 import { Calendar, FileText, KeyRound, Loader2, Save, Trophy, User } from "../../components/icons";
 import { useAuth } from "../../hooks/useAuth";
 import { cidadaoService, type cidadaoResponse } from "../../api/cidadaoService";
-import { REGEX } from "../../utils/validationSchemas";
+import { REGEX, TELEFONE_INVALIDO } from "../../utils/validationSchemas";
+import { numeroCompleto } from "../../utils/telefone";
 import PageHeader from "../../components/app/PageHeader";
 import Campo from "../../components/app/Campo";
 import { BlocoPerfil, CartaoIdentidade } from "../../components/app/Perfil";
@@ -38,8 +39,9 @@ export default function CidadaoPerfil() {
       setError(null);
 
       const data = await cidadaoService.getCidadaoId(user.id);
-      setCidadao(data);
-      setGuardado({ nome: data.nome ?? "", numero: data.numero ?? "" });
+      const numero = numeroCompleto(data.numero);
+      setCidadao({ ...data, numero });
+      setGuardado({ nome: data.nome ?? "", numero });
     } catch (err) {
       setError("Erro ao carregar o perfil.");
     } finally {
@@ -55,7 +57,7 @@ export default function CidadaoPerfil() {
     }
 
     if (!cidadao?.numero || !REGEX.telefone.test(cidadao.numero)) {
-      errors.telefone = "Indique um número válido (9 dígitos, começado por 8)";
+      errors.telefone = TELEFONE_INVALIDO;
     }
 
     setFieldErrors(errors);
